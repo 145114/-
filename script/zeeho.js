@@ -3,7 +3,7 @@
 #!desc=极核打开我的插件自动捕获 user_id/Authorization/Cookie/User-Agent/app_secret，无需手动抓包；每日定时自动签到。仅供个人学习使用，请勿用于违规用途。
 #!author=lucky
 #!version=2.5.9
-#!icon=https://raw.githubusercontent.com/145114/-/main/script/ZEEHO-icon.svg
+#!icon=https://raw.githubusercontent.com/145114/-/main/script/ZEEHO-icon.png
 
 [Script]
 # 获取 Cookie
