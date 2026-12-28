@@ -2,7 +2,7 @@
 #!name=极核 每日签到 积分任务
 #!desc=极核打开我的插件自动捕获 user_id/Authorization/Cookie/User-Agent/app_secret，无需手动抓包；每日定时自动签到。仅供个人学习使用，请勿用于违规用途。
 #!author=lucky
-#!version=2.5.8
+#!version=2.5.9
 #!icon=https://cdn.jsdelivr.net/gh/cluck798/ZEEHO@main/script/ZEEHO.png
 
 [Script]
@@ -29,6 +29,12 @@ hostname = tapi.zeehoev.com
 
 const $ = new Env("极核-ZEEHO");
 const ckName = "zeeho_data";
+
+// 发帖/评论随机文案池（v2.5.9 优化：按日期轮换+随机，避免每天同一句话被风控）
+const POST_TEXTS=["今天骑行打卡，状态不错","极核出行，稳稳的","日常通勤打卡","天气不错，出来溜溜车","骑行快乐，安全第一","今日份骑行记录","电量满满，出发","好车配好天气","打卡打卡，继续加油","骑帅不骑快","通勤路上风景不错","新的一天，骑行开始","保持热爱，奔赴山海","小车大快乐","今日骑行已完成","稳住，我们能赢","骑行打卡第N天","享受骑行的自由","极核陪我上下班","打卡签到，积分到手"];
+const COMMENT_TEXTS=["厉害","不错不错","赞一个","好车","羡慕了","骑行快乐","安全第一","打卡成功","继续加油","帅气","稳","好评","666","学习了","真不错","冲冲冲","可以的","棒棒哒","点赞","支持一下"];
+function pickDailyText(pool){const d=new Date();const seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return pool[(seed+Math.floor(Math.random()*pool.length))%pool.length];}
+
 //-------------------- 设备指纹风控自救（v2.5.7） -------------------------------------
 // 服务端对整套设备指纹做风控时返回 430 {"code":"31001","message":"非法的请求"}。
 // 这里在收到 31001 时把旧 UA 记入拉黑列表并换一份官方格式随机指纹重试一次；
@@ -501,7 +507,7 @@ class UserInfo {
         dataType: "json",
         headers: Object.assign({}, this.headers, getSign('app')),
         body: {
-          postcontent: "lucky"
+          postcontent: pickDailyText(POST_TEXTS)
         }
       }
       let res = await this.fetch(opts);
@@ -659,7 +665,7 @@ class UserInfo {
         body: {
           postid: String(postId),
           userId: String(this.userId),
-          comments: "\u5389\u5bb3",
+          comments: pickDailyText(COMMENT_TEXTS),
           sendTos: "[\n\n]"
         }
       }
